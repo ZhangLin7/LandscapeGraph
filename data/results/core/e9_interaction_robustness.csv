@@ -1,0 +1,13 @@
+metric,pair,global_permutation_q_fdr,effect_ci_low_overlap_bootstrap,effect_ci_high_overlap_bootstrap,parameter_sign_consistent_count,fdr_gate,effect_ci_gate,parameter_sign_gate,interaction_direction,robust_interaction
+CoreLCC,L2+L3,1.0,1.4889030129556956e-06,0.00011893817444713761,5,False,True,False,synergy,False
+CoreLCC,L2+L4,0.006,-0.022593882540324225,-0.004129729443440689,24,True,True,True,substitution,True
+CoreLCC,L2+L5,0.006,-0.0012422298269823553,-6.451066726233886e-06,20,True,True,True,substitution,True
+CoreLCC,L3+L4,1.0,-2.137697546591812e-06,0.00011378676346917803,4,False,False,False,synergy,False
+CoreLCC,L3+L5,1.0,-1.149427125472655e-06,4.302177412645406e-07,23,False,False,True,synergy,False
+CoreLCC,L4+L5,0.988,-7.059644824703229e-07,0.00017589819846630534,13,False,False,False,synergy,False
+CorePC,L2+L3,0.814,5.112600444946808e-07,0.0001897680088279582,4,False,True,False,synergy,False
+CorePC,L2+L4,0.006,-0.041201378849740074,-0.008181840451163259,24,True,True,True,substitution,True
+CorePC,L2+L5,0.006,-0.0014933033817263195,-1.2957959065417735e-05,19,True,True,True,substitution,True
+CorePC,L3+L4,0.814,-3.5524114416663066e-06,0.0001520779071229875,4,False,False,False,synergy,False
+CorePC,L3+L5,0.814,-5.083907742785039e-07,1.3435078066725267e-06,11,False,False,False,synergy,False
+CorePC,L4+L5,0.814,7.0512863842460236e-06,0.000364894789559149,14,False,True,False,synergy,False

@@ -1,0 +1,4 @@
+comparison,n,agreement_share
+L5 CoreLCC versus L5 CorePC,405,0.9975308641975309
+L5 CoreLCC versus L6 CoreLCC,405,0.980246913580247
+L5 CorePC versus L6 CorePC,405,0.9777777777777777

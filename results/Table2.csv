@@ -1,0 +1,9 @@
+Panel,Metric,Value
+A. Graph definitions (n = 24),Contribution rank ρ vs baseline,0.939–0.990
+A. Graph definitions (n = 24),Largest-contributor agreement vs baseline,92.3–99.0%
+A. Graph definitions (n = 24),L2 or L4 ranked first,94.8–95.8%
+B. Analysis window (n = 405),6 km: lift median; <10%; top agreement,5.04%; 74.6%; 83.7%
+B. Analysis window (n = 405),9 km: lift median; <10%; top agreement,5.00%; 75.3%; 80.2%
+B. Analysis window (n = 405),12 km: lift median; <10%; top agreement,5.64%; 72.8%; 77.3%
+C. Boundary audit,Full sample: L2; L4; lift; duplicate share,0.145; 0.161; 3.90%; 99.3%
+C. Boundary audit,Excluding 3 over-extensions: L2; L4; lift; duplicate share,0.145; 0.159; 3.90%; 99.3%
