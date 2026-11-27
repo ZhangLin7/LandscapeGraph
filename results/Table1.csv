@@ -1,8 +1,0 @@
-Group,Area share (%),Patches,Shapley contribution,Contribution / area ratio,Largest contributor (%),Lift (%),Duplicate share (%)
-L1 (reference core),62.8 (49.2–75.4),779,—,—,—,—,—
-L2 Shrub–grass,16.4 (9.3–23.6),3085,0.145 (0.030–0.329),0.88,41.2,—,—
-L3 Water,0.4 (0.2–0.9),3135,0.0011 (0.0002–0.0137),0.37,4.7,—,—
-L4 Cropland,15.8 (9.8–24.9),4297,0.161 (0.050–0.331),1.04,54.1,—,—
-L5 Sparse/bare,0.4 (0.2–0.7),4411,0.0008 (0.0002–0.0034),0.23,0.0,—,—
-L6 Built-up,0.6 (0.4–0.8),4564,—,—,—,—,—
-L2 + L4 pair,—,—,—,—,—,3.9 (1.6–10.9),99.3 (93.3–99.9)

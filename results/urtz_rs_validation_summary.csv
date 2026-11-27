@@ -1,0 +1,12 @@
+Validation_Dimension,Observed_Statistic,Interpretation_and_Test
+Retained / candidate URTZs (QC pass rate),405 / 427 (94.8%),22 excluded (<60% valid transects or no rural matrix)
+MODIS multi-year coverage (years),10 (IQR 10–10),2015–2024 decade
+MODIS valid-pixel QC ratio,0.527 (IQR 0.481–0.583),Monsoon cloud-filtered observations
+Mean URTZ width (km),3.23 (IQR 3.04–3.90; range 3.0–8.0),3.0 km min floor; 12 km cap never reached
+"Annual daytime LST contrast (TZ − built, K)",-1.80 (IQR -2.45 to -1.21),97.5% cooler (Wilcoxon p = 4.60e-67)
+"Summer daytime LST contrast (TZ − built, K)",-1.79 (IQR -2.48 to -1.22),96.8% cooler (Wilcoxon p = 2.93e-67)
+Independent MOD16A2 summer ET contrast (mm),-17.8 (IQR -28.2 to -9.2),"n = 391, 90.0% negative (Wilcoxon p = 2.33e-57)"
+Directional anisotropy (CVdir),0.223 (IQR 0.070–0.389; max 0.564),High anisotropy justifies non-circular RS boundary
+"Terrain control: Spearman ρ(Avg_Slope, CVdir)",-0.841 (p = 9.36e-110),Steep (>=16.7°) med CVdir=0.070 vs gentle=0.386
+"Width–anisotropy coupling: Spearman ρ(Width, CVdir)",0.944 (p = 9.06e-196),Steep med width=3.04 km vs gentle=3.90 km
+Adaptive RS vs 6 / 9 / 12 km top-contributor agreement,83.7% / 80.2% / 77.3%,Median contribution rank ρ = 1.0 / 1.0 / 0.8

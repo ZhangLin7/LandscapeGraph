@@ -1,89 +1,74 @@
-# Final data and code package
+# LandscapeGraph
 
-This package supports the final manuscript:
+Data, analysis scripts, and figure source tables for:
 
-**Avoiding double-counted connectivity benefits: a redundancy-aware management framework for farmland and restoration portfolios**
+**Separating redundancy from synergy in urban–rural connectivity graphs: exact decomposition, resistance transitions, and urban green-infrastructure planning**
 
-It contains only the data, results, code, figure source files, and final figures needed to reproduce the final analyses. Exploratory outputs, QA/validation logs, verification documents, caches, and candidate figure versions are excluded.
+Lin Zhang, Zhaoming Tong, Tao Lin, Zhaowu Yu, Zihao Wu, Yaolin Liu, and Weibo Ma (2026)
 
-## Contents
+## Repository layout
 
-- `code/` — final analysis pipeline for the fixed-core graphs, Shapley values, null relabellings, graph-definition sensitivity, patch leverage, interactions, D/E decomposition, and conditional portfolios.
-- `data/inputs/` — selected URTZ units and overlap groups.
-- `data/spatial/` — land-cover raster, URTZ and urban boundaries, and provincial boundaries used by the analysis.
-- `data/results/` — selected final result tables for core graphs, interactions, D/E decomposition, leverage, and context portfolios.
-- `fig/code/` — shared plotting utilities.
-- `code/` — final table, figure, supplement, and manuscript-build scripts.
-- `results/` — final source tables for Tables 1–3, the 24-definition and radius summaries, and the manuscript numbers.
-- `figures/` — final Figures 1–5 and the editable framework PPTX.
+- `data/spatial/`
+  - `URTZ_mapping_boundaries_405.gpkg`: 405 delineated urban–rural transition zone (URTZ) polygons across Yunnan Province, China.
+  - `Urban_mapping_boundaries_valid_405.gpkg`: 405 validated urban core polygons derived from GHS-BUILT-S R2023A (>= 5 km^2).
+- `data/inputs/`
+  - `Selected_URTZ_405_and_overlap_groups.csv`: URTZ identifiers and 114 spatial overlap-cluster assignments (EPSG:6933).
+  - `Study_units_405_attributes.csv`: multi-sensor validation attributes (MOD11A2 LST, MOD16A2 ET, mean terrain slope, radial width, directional anisotropy CVdir, and MODIS QC metrics).
+- `results/`: equal-area (EPSG:6933) connectivity tables, null-model outputs, scale and grain checks, resistance-sensitivity grids, and patch-level deletion tables supporting Figures 2–6, Supplementary Figures S1–S2, and Supplementary Tables S1–S17.
+- `code/`: Python scripts for equal-area graph construction, exact Shapley and D/E decomposition, continuous cost-weighted CorePCw analysis, native 10 m grain checks, null inference, and figure generation.
+- `figures/`: 300 DPI PNG copies of Figures 1–6 and Supplementary Figures S1–S2.
 
-## Environment
+## Mapping of result tables to manuscript outputs
 
-Use the supplied environment file:
+| File in `results/` | Manuscript / Supplement target |
+|---|---|
+| `urtz_rs_validation_summary.csv` | Table S1, Figure 2 |
+| `equal_area_vs_wgs84_concordance.csv` | Table S3 |
+| `eq6933_24defs_stability.csv`, `eq6933_24defs_per_urtz.csv` | Table S4, Figure 3b |
+| `eq6933_windows_6_9_12km_summary.csv`, `eq6933_windows_6_9_12km_per_urtz.csv` | Table S5, Figure 2f, Figure S1b |
+| `Table1_fixed_equal_area.csv`, `equal_area_urtz_summary.csv` | Tables S6–S7, Figures 2–5 |
+| `eq6933_null_contributions.csv` | Table S8, Figure 3a |
+| `grain_10m_vs_30m_summary.csv`, `grain_10m_vs_30m_paired_40urtz.csv` | Table S9, Figure 3c–d |
+| `eq6933_null_interactions.csv`, `eq6933_null_DE_decomposition.csv` | Table S10, Figure 4b |
+| `eq6933_order_free_typology.csv` | Table S11, Figure 4c–d |
+| `node_leverage_class_summary.csv`, `node_removal_global.csv` | Tables S12–S13 |
+| `TableS_conditional_patch_portfolios.csv`, `e11_summary.csv`, `e12_summary.csv`, `e12_paired_results.csv`, `e12_paired_mechanism_accounting.csv` | Tables S14–S16, Figure S2 |
+| `resistance_sensitivity_summary.csv`, `Table_S_Resistance_Summary_Formatted.csv`, `resistance_sensitivity_per_urtz.csv` | Table S17, Figure 6a–d |
 
-```bash
-conda env create -f environment.yml
-conda activate cropland-connectivity
-```
+## Environment and scripts
 
-or install the Python requirements:
+Install Python dependencies in a virtual or conda environment (Python >= 3.10):
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run order
+Scripts in `code/` run in numbered order:
 
-From the package root:
+1. `01_equal_area_connectivity.py`: EPSG:6933 (30 m) fixed-core patch graphs, 16 exact coalitions, Shapley values, and D/E decomposition.
+2. `02_differential_resistance_sensitivity.py`: 30 continuous resistance-dispersal scenarios (CorePCw, multi-source Dijkstra).
+3. `03_case_study_corridors.py`: routed corridor extraction for URTZs #113, #257, and #43.
+4. `04_10m_vs_30m_grain_sensitivity.py`: native 10 m vs. 30 m ESA WorldCover comparison (n = 40).
+5. `05_urtz_boundary_validation.py`: MOD11A2 LST, MOD16A2 ET, topographic anisotropy, and buffer checks.
+6. `06_null_model_24defs_and_buffers.py`: 499 area-matched null relabelings, 24 graph definitions, order-free typology, and 6–12 km fixed buffers.
+7. `07_conditional_patch_portfolios.py`: Tarjan articulation leverage and conditional vs. static patch removal.
+8. `plot_fig01_framework.py`, `plot_figs02_to_06.py`, `plot_supp_figs.py`: figure rendering.
 
-```bash
-python code/00_check_inputs_and_build_overlap_groups.py
-python code/01_build_patch_graphs_and_exact_coalitions.py
-python code/02_summarize_reconnection_and_shapley.py
-python code/03_run_area_matched_label_null.py
-python code/04_run_graph_definition_sensitivity.py
-python code/05_run_matched_null_across_graph_definitions.py
-python code/06_compute_single_patch_connectivity_loss.py
-python code/07_compare_targeted_and_random_patch_removal.py
-python code/08_compute_pairwise_shapley_interactions.py
-python code/10_decompose_duplicate_and_emergent_reconnection.py
-python code/11_compare_standalone_and_conditional_portfolios.py
-python code/13_link_conditional_class_gains_to_reconnection_decomposition.py
+Raw 10 m GeoTIFF tiles and multi-year MODIS rasters are not mirrored here due to size and are publicly available from their original archives:
 
-python code/14_revision_core_tables.py
-python code/18_radius_sensitivity.py
-python code/19_tables.py
-python code/15_fig3_area.py
-python code/16_fig4_redundancy.py
-python code/17_fig5_planning.py
-python code/28_fig2_study.py
-python code/21_supplementary_figs.py
-python code/24_build_full_supplement.py
-python code/37_framework_icons.py
-python code/40_framework_v4_pptx.py
-python code/50_build_docx_humanized.py
-```
+- ESA WorldCover 2021 v200: https://doi.org/10.5281/zenodo.7254221 (Zanaga et al. 2022)
+- GHS-BUILT-S R2023A: https://doi.org/10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA (Pesaresi and Politis 2023)
+- MOD13Q1 v061: https://doi.org/10.5067/MODIS/MOD13Q1.061 (Didan 2021)
+- MOD11A2 v061: https://doi.org/10.5067/MODIS/MOD11A2.061 (Wan et al. 2021)
+- MOD16A2 v061: https://doi.org/10.5067/MODIS/MOD16A2.061 (Running et al. 2021)
 
-The final figure and manuscript files are already included. Running the build scripts regenerates them.
+## Citation
 
-## Output mapping
+If you use the boundaries, tables, or code in this repository, please cite:
 
-- **Fig. 1** — `figures/Fig01_framework.*`; editable `figures/Fig_framework_final_checked.pptx`
-- **Fig. 2** — `figures/Fig02_study_area.*`
-- **Fig. 3** — `figures/Fig03_area_and_efficiency.*`
-- **Fig. 4** — `figures/Fig04_redundancy.*`
-- **Fig. 5** — `figures/Fig05_planning.*`
-- **Tables 1–3** — `results/` and `tables/tables_JEM_humanized.md`
+Zhang, L., Z. Tong, T. Lin, Z. Yu, Z. Wu, Y. Liu, and W. Ma. 2026. "LandscapeGraph: Derived URTZ boundaries, equal-area connectivity decomposition code, and figure source datasets." GitHub. https://github.com/ZhangLin7/LandscapeGraph
 
-## Data sources
+## Licensing
 
-The analysis uses ESA WorldCover 2021 v200, GHS-BUILT-S R2023A, MOD13Q1 NDVI, and MOD11A2 daytime land-surface temperature. The included derived rasters and boundary files are the versions used in the final analysis.
-
-## Scope
-
-This package is the final reproducibility package. It does not include the exploratory figure variants, intermediate caches, QA/validation logs, or the manuscript formatting/verification documents from the working directory.
-
-## Licence
-
-Code: MIT. Derived data and figures: CC BY 4.0. See `LICENSE` and `DATA_LICENSE.md`.
-
+- Code is released under the MIT License (`LICENSE`).
+- Derived boundaries, result tables, and figures are released under CC BY 4.0 (`DATA_LICENSE.md`).
